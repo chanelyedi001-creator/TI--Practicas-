@@ -1,1 +1,65 @@
+El subnetting (subneteo o subredificación) consiste en tomar una red IP y partirla en segmentos más pequeños llamados subredes. Cada subred funciona como una red independiente, con su propia dirección de red, máscara y rango de hosts.
+Esto se logra modificando la máscara de subred, que define cuántos bits se usan para identificar la red y cuántos para los hosts.
+________________________________________
+🔍 Por qué es importante
+•	Reduce el tráfico de broadcast: evita que todos los dispositivos reciban mensajes que no necesitan.
+•	Mejora la seguridad: permite aislar departamentos o servicios (por ejemplo, separar invitados del Wi-Fi corporativo). 
+•	Optimiza direcciones IP: asigna solo las IP necesarias a cada segmento, evitando desperdicio.
+•	Facilita la administración: redes más pequeñas son más fáciles de monitorear y diagnosticar. 
+Cómo funciona técnicamente
+El subnetting toma bits prestados de la parte de host de una dirección IP para crear más subredes.
+Ejemplo:
+•	Red original: 192.168.1.0/24 → 1 red con 254 hosts
+•	Subnetting a /26: se crean 4 subredes con 62 hosts cada una. 
+Cada subred tiene:
+•	Dirección de red
+•	Dirección de broadcast
+•	Rango de hosts utilizables
+________________________________________
+🧩 Conceptos clave
+•	CIDR: notación como /24, /26 que indica cuántos bits son de red. 
+•	Máscara de subred: número de 32 bits que separa la parte de red y host.
+•	Dominio de broadcast: área donde se propagan mensajes de broadcast; el subnetting lo reduce.
+•	Router: dispositivo que conecta subredes entre sí y controla el tráfico. 
+
+
+
+FLSM (Fixed Length Subnet Mask) y VLSM (Variable Length Subnet Mask) son dos técnicas de subneteo utilizadas para dividir una red IP.
+FLSM (Máscara de Subred de Longitud Fija)
+•	Todas las subredes utilizan la misma máscara.
+•	Cada subred tiene el mismo número de hosts.
+•	Es más sencillo de diseñar y administrar.
+•	Puede desperdiciar direcciones IP si algunas subredes necesitan menos hosts que otras.
+Ejemplo: Red: 192.168.1.0/24
+Si la dividimos en 4 subredes iguales:
+•	192.168.1.0/26
+•	192.168.1.64/26
+•	192.168.1.128/26
+•	192.168.1.192/26
+Cada subred dispone de 62 hosts utilizables.
+________________________________________
+VLSM (Máscara de Subred de Longitud Variable)
+•	Permite usar diferentes máscaras para cada subred.
+•	Cada subred recibe únicamente las IP que necesita.
+•	Aprovecha mejor el espacio de direcciones.
+•	Es el método más utilizado actualmente.
+Ejemplo: Red: 192.168.1.0/24
+Necesidades:
+•	Departamento A: 100 hosts → /25
+•	Departamento B: 50 hosts → /26
+•	Departamento C: 25 hosts → /27
+Asignación:
+•	192.168.1.0/25 → 126 hosts
+•	192.168.1.128/26 → 62 hosts
+•	192.168.1.192/27 → 30 hosts
+Aquí no todas las subredes tienen el mismo tamaño, por lo que se aprovechan mejor las direcciones IP.
+Diferencia principal
+Característica	FLSM	VLSM
+Tamaño de subred	Igual en todas	Variable
+Uso de IPs	Menos eficiente	Más eficiente
+Complejidad	Baja	Media
+Flexibilidad	Baja	Alta
+Resumen rápido:
+•	FLSM = todas las subredes iguales.
+•	VLSM = subredes de distintos tamaños según la necesidad.
 
